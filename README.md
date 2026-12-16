@@ -281,8 +281,8 @@ lint と単体テストは、PR と main への push のたびに GitHub Actions
 
 ## プライバシー
 
-- **動画は端末の外に送りません。** 圧縮は端末の中だけで行います（読み込めるのはこのサイトのファイルだけ：`public/_headers` の CSP）。
-- ページを開くときは、ほかのWebサイトと同じく、配信元の Cloudflare が IP アドレスなどを扱います（[Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)）。アクセス解析や広告は入れていません。
+- **動画は端末の外に送りません。** 圧縮は端末の中だけで行います（`public/_headers` の CSP で、外部通信は下のアクセス解析だけに制限しています）。
+- ページを開くときは、ほかのWebサイトと同じく、配信元の Cloudflare が IP アドレスなどを扱うほか、利用状況の確認に Cloudflare Web Analytics を使っています（Cookie や localStorage などの保存領域は使わず、個人を追跡しません。[Cloudflare のプライバシーポリシー](https://www.cloudflare.com/privacypolicy/)）。広告は入れていません。
 - 設定はこの端末のブラウザ内（localStorage）に保存し、外には送りません。「現在の設定を記憶したURL」にはファイル名の自由入力の文字も入るので、人に渡すときは注意してください。
 - 共有・保存と診断情報の送信は、利用者が操作したときだけです。
 
